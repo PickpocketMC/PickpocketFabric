@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "pickpocket",
+  "version": "${version}",
+  "name": "Pickpocket",
+  "description": "Allows players to secretly access and steal items from other players' inventories",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/pickpocket/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.ilove.pickpocket.client.PickpocketDataGenerator"
+    ],
+    "client": [
+      "com.ilove.pickpocket.client.PickpocketClient"
+    ],
+    "main": [
+      "com.ilove.pickpocket.Pickpocket"
+    ]
+  },
+  "mixins": [
+    "pickpocket.mixins.json",
+    {
+      "config": "pickpocket.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
